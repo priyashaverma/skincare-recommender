@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE — Skincare Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #f5f0e8; --warm-white: #faf8f4; --blush: #e8c8b8;
+  --rose: #c9826a; --deep-rose: #9e5840; --sage: #8a9e8c;
+  --charcoal: #2a2420; --mid: #6b5c54; --light-mid: #b8a89e; --gold: #c4a460;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--charcoal); min-height: 100vh; overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.4; }
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; background: rgba(250,248,244,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(200,180,170,0.2); }
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; letter-spacing: 0.25em; color: var(--charcoal); text-transform: uppercase; }
+.logo span { color: var(--rose); font-style: italic; }
+nav a { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; margin-left: 2rem; transition: color 0.2s; }
+nav a:hover { color: var(--rose); }
+
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 6rem 2rem 4rem; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(232,200,184,0.35) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 70%, rgba(138,158,140,0.15) 0%, transparent 60%), radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,240,232,0.8) 0%, var(--warm-white) 100%); }
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(60px); animation: drift 8s ease-in-out infinite alternate; }
+.orb1 { width: 400px; height: 400px; background: rgba(201,130,106,0.12); top: 10%; right: 5%; }
+.orb2 { width: 300px; height: 300px; background: rgba(138,158,140,0.1); bottom: 15%; left: 5%; animation-delay: -3s; }
+.orb3 { width: 200px; height: 200px; background: rgba(196,164,96,0.1); top: 50%; left: 40%; animation-delay: -5s; }
+@keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(20px,-20px) scale(1.05); } }
+.hero-content { position: relative; text-align: center; max-width: 700px; animation: fadeUp 1s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--blush); }
+h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--charcoal); margin-bottom: 1.5rem; }
+h1 em { color: var(--rose); font-style: italic; }
+.hero-sub { font-size: 1rem; font-weight: 300; color: var(--mid); line-height: 1.7; margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+.cta-btn { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2.5rem; background: var(--charcoal); color: var(--cream); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s ease; font-family: 'DM Sans', sans-serif; }
+.cta-btn:hover { background: var(--rose); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,130,106,0.3); }
+.cta-btn svg { transition: transform 0.3s; }
+.cta-btn:hover svg { transform: translateX(4px); }
+
+#quiz { padding: 6rem 2rem; position: relative; }
+.section-label { text-align: center; font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--light-mid); margin-bottom: 1rem; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 300; text-align: center; color: var(--charcoal); margin-bottom: 0.75rem; line-height: 1.2; }
+.section-title em { color: var(--rose); font-style: italic; }
+.section-desc { text-align: center; color: var(--mid); font-size: 0.95rem; font-weight: 300; margin-bottom: 4rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+.quiz-form { max-width: 720px; margin: 0 auto; background: white; border: 1px solid rgba(200,180,170,0.25); box-shadow: 0 4px 60px rgba(42,36,32,0.06); overflow: hidden; }
+.quiz-progress { height: 3px; background: var(--cream); }
+.quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--blush), var(--rose)); transition: width 0.5s ease; }
+.quiz-step { padding: 3rem; display: none; animation: stepIn 0.4s ease both; }
+.quiz-step.active { display: block; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.step-header { margin-bottom: 2rem; }
+.step-num { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.5rem; }
+.step-q { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--charcoal); line-height: 1.3; }
+.step-hint { font-size: 0.82rem; color: var(--light-mid); margin-top: 0.4rem; }
+
+.options-grid { display: grid; gap: 0.75rem; }
+.options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.options-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.option-card { position: relative; padding: 1.1rem 1.25rem; border: 1.5px solid rgba(200,180,170,0.3); cursor: pointer; transition: all 0.2s ease; background: var(--warm-white); user-select: none; }
+.option-card:hover { border-color: var(--blush); background: rgba(232,200,184,0.08); }
+.option-card.selected { border-color: var(--rose); background: rgba(201,130,106,0.06); }
+.option-card input { position: absolute; opacity: 0; width: 0; height: 0; }
+.option-icon { font-size: 1.4rem; margin-bottom: 0.4rem; display: block; }
+.option-label { font-size: 0.88rem; font-weight: 500; color: var(--charcoal); display: block; }
+.option-desc { font-size: 0.75rem; color: var(--light-mid); margin-top: 0.15rem; display: block; line-height: 1.4; }
+.option-check { position: absolute; top: 0.6rem; right: 0.75rem; width: 18px; height: 18px; border: 1.5px solid var(--light-mid); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.option-card.selected .option-check { background: var(--rose); border-color: var(--rose); }
+.option-check::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: white; opacity: 0; transition: opacity 0.2s; }
+.option-card.selected .option-check::after { opacity: 1; }
+
+.form-field { margin-bottom: 1.2rem; }
+.form-field label { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.5rem; }
+.form-field textarea, .form-field input[type="text"] { width: 100%; padding: 0.9rem 1rem; border: 1.5px solid rgba(200,180,170,0.3); background: var(--warm-white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal); outline: none; resize: none; transition: border-color 0.2s; }
+.form-field textarea:focus, .form-field input:focus { border-color: var(--rose); }
+.form-field textarea { height: 90px; }
+
+.concern-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.concern-tag { padding: 0.5rem 1rem; border: 1.5px solid rgba(200,180,170,0.35); font-size: 0.8rem; cursor: pointer; transition: all 0.2s; background: var(--warm-white); color: var(--mid); user-select: none; }
+.concern-tag:hover { border-color: var(--blush); color: var(--charcoal); }
+.concern-tag.active { background: var(--charcoal); border-color: var(--charcoal); color: white; }
+
+.quiz-nav { padding: 1.5rem 3rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(200,180,170,0.15); background: rgba(245,240,232,0.4); }
+.btn-back { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-mid); background: none; border: none; cursor: pointer; transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem; font-family: 'DM Sans', sans-serif; }
+.btn-back:hover { color: var(--mid); }
+.btn-next { padding: 0.85rem 2rem; background: var(--charcoal); color: white; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; font-family: 'DM Sans', sans-serif; }
+.btn-next:hover { background: var(--rose); }
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+.loading .spinner { display: block; }
+.loading .btn-text { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== RESULTS MODAL ===== */
+.results-modal { position: fixed; inset: 0; z-index: 500; display: flex; align-items: stretch; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+.results-modal.open { opacity: 1; pointer-events: all; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(42,36,32,0.5); backdrop-filter: blur(4px); }
+.modal-panel { position: relative; margin-left: auto; width: 100%; max-width: 860px; background: var(--warm-white); overflow-y: auto; transform: translateX(60px); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+.results-modal.open .modal-panel { transform: translateX(0); }
+
+.modal-topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 2rem; background: rgba(250,248,244,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(200,180,170,0.2); }
+.modal-topbar-label { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--light-mid); }
+.modal-close-btn { width: 34px; height: 34px; border: 1.5px solid rgba(200,180,170,0.4); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--mid); font-size: 1rem; transition: all 0.2s; }
+.modal-close-btn:hover { background: var(--charcoal); color: white; border-color: var(--charcoal); }
+.modal-body { padding: 2.5rem 2.5rem 5rem; }
+
+.result-top { display: flex; gap: 1.25rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: flex-start; }
+.profile-block { background: var(--charcoal); color: var(--cream); padding: 1rem 1.4rem; min-width: 150px; }
+.profile-block-eyebrow { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.profile-block-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; line-height: 1.25; }
+.result-meta { flex: 1; }
+.budget-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1.5px solid; margin-bottom: 0.6rem; }
+.badge-budget { border-color: var(--sage); color: var(--sage); }
+.badge-mid { border-color: var(--gold); color: var(--gold); }
+.badge-luxury { border-color: var(--rose); color: var(--rose); }
+.result-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.65; }
+
+.ai-box { background: var(--charcoal); padding: 2rem 2.5rem; margin-bottom: 2rem; position: relative; overflow: hidden; }
+.ai-box::before { content: ''; position: absolute; top: -40%; right: -15%; width: 250px; height: 250px; background: radial-gradient(circle, rgba(201,130,106,0.15), transparent 70%); border-radius: 50%; }
+.ai-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.65rem; }
+.ai-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;}50%{opacity:0.3;} }
+.ai-box-text { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; font-weight: 300; line-height: 1.8; color: rgba(245,240,232,0.9); position: relative; }
+
+.rtabs { display: flex; border-bottom: 2px solid rgba(200,180,170,0.2); margin-bottom: 0; }
+.rtab { padding: 0.8rem 1.6rem; font-size: 0.73rem; letter-spacing: 0.15em; text-transform: uppercase; background: none; border: none; cursor: pointer; color: var(--light-mid); transition: all 0.2s; font-family: 'DM Sans', sans-serif; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+.rtab.active { color: var(--charcoal); border-bottom-color: var(--rose); }
+.rtab:hover { color: var(--rose); }
+.rtab-panel { display: none; }
+.rtab-panel.active { display: block; }
+
+.routine-card { border: 1px solid rgba(200,180,170,0.2); margin-top: 1.25rem; margin-bottom: 2rem; }
+.rc-header { padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.7rem; border-bottom: 1px solid rgba(200,180,170,0.15); }
+.rc-header.am { background: rgba(255,248,230,0.7); }
+.rc-header.pm { background: rgba(42,36,32,0.04); }
+.rc-icon { font-size: 1.1rem; }
+.rc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: var(--charcoal); }
+.rc-sub { font-size: 0.68rem; color: var(--light-mid); letter-spacing: 0.08em; text-transform: uppercase; }
+.plist { padding: 0.25rem; }
+.pitem { display: flex; gap: 0.9rem; padding: 0.85rem 0.75rem; border-bottom: 1px solid rgba(200,180,170,0.1); transition: background 0.2s; }
+.pitem:last-child { border-bottom: none; }
+.pitem:hover { background: rgba(245,240,232,0.6); }
+.pstep { width: 23px; height: 23px; border: 1.5px solid var(--blush); display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 500; color: var(--mid); flex-shrink: 0; margin-top: 2px; }
+.pinfo { flex: 1; }
+.ptype { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.12rem; }
+.pname { font-size: 0.88rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.12rem; }
+.pwhy { font-size: 0.74rem; color: var(--mid); line-height: 1.4; }
+.pprice { display: inline-block; margin-top: 0.28rem; font-size: 0.68rem; padding: 0.18rem 0.5rem; background: rgba(196,164,96,0.1); color: var(--gold); border: 1px solid rgba(196,164,96,0.2); }
+
+.avoid-box { padding: 1.4rem 1.8rem; background: rgba(232,200,184,0.1); border: 1px solid rgba(201,130,106,0.15); margin-bottom: 1.5rem; }
+.avoid-box-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--charcoal); margin-bottom: 0.65rem; }
+.avoid-box-title span { color: var(--rose); font-style: italic; }
+.avoid-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.avoid-chip { padding: 0.28rem 0.7rem; background: rgba(201,130,106,0.08); border: 1px solid rgba(201,130,106,0.18); font-size: 0.71rem; color: var(--deep-rose); }
+
+.tips-box { padding: 1.8rem 2rem; background: white; border: 1px solid rgba(200,180,170,0.2); margin-bottom: 2rem; }
+.tips-box-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--charcoal); margin-bottom: 1.1rem; }
+.tip-row { display: flex; gap: 0.9rem; margin-bottom: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid rgba(200,180,170,0.1); }
+.tip-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.tip-n { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--blush); min-width: 1.8rem; line-height: 1; }
+.tip-body { font-size: 0.83rem; color: var(--mid); line-height: 1.6; }
+.tip-body strong { color: var(--charcoal); font-weight: 500; }
+
+.modal-footer { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(200,180,170,0.2); }
+.btn-retake { padding: 0.82rem 2.4rem; background: none; border: 1.5px solid var(--charcoal); font-size: 0.73rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--charcoal); cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.btn-retake:hover { background: var(--charcoal); color: white; }
+
+/* LOADING */
+.loading-overlay { display: none; position: fixed; inset: 0; background: rgba(250,248,244,0.92); backdrop-filter: blur(8px); z-index: 600; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+.loading-overlay.active { display: flex; }
+.loading-rings { position: relative; width: 80px; height: 80px; }
+.lr { position: absolute; inset: 0; border: 1.5px solid transparent; border-top-color: var(--rose); border-radius: 50%; animation: spin 1.2s linear infinite; }
+.lr:nth-child(2) { inset: 10px; border-top-color: var(--blush); animation-duration: 1.8s; animation-direction: reverse; }
+.lr:nth-child(3) { inset: 22px; border-top-color: var(--gold); animation-duration: 2.4s; }
+.lr-dot { position: absolute; inset: 33px; background: var(--rose); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+.loading-text { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--charcoal); font-weight: 300; }
+.loading-sub { font-size: 0.75rem; color: var(--light-mid); letter-spacing: 0.15em; text-transform: uppercase; margin-top: -1.5rem; }
+
+footer { padding: 3rem; border-top: 1px solid rgba(200,180,170,0.2); display: flex; align-items: center; justify-content: space-between; background: rgba(245,240,232,0.3); }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+.footer-note { font-size: 0.71rem; color: var(--light-mid); max-width: 300px; line-height: 1.5; text-align: right; }
+
+@media (max-width: 640px) {
+  header { padding: 1.2rem 1.5rem; } nav { display: none; }
+  .quiz-step { padding: 2rem 1.5rem; } .quiz-nav { padding: 1.2rem 1.5rem; }
+  .options-grid.cols-2, .options-grid.cols-3 { grid-template-columns: 1fr; }
+  .modal-panel { max-width: 100%; } .modal-body { padding: 1.5rem 1.2rem 4rem; }
+  footer { flex-direction: column; gap: 1rem; } .footer-note { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Lumi<span>ère</span></div>
+  <nav>
+    <a href="javascript:void(0)" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Skin Quiz</a>
+    <a href="#">Journal</a>
+  </nav>
+</header>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-rings">
+    <div class="lr"></div><div class="lr"></div><div class="lr"></div><div class="lr-dot"></div>
+  </div>
+  <div class="loading-text">Analysing your skin profile…</div>
+  <div class="loading-sub">Powered by AI · Takes 5–10 seconds</div>
+</div>
+
+<!-- RESULTS MODAL -->
+<div class="results-modal" id="resultsModal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-panel">
+    <div class="modal-topbar">
+      <span class="modal-topbar-label">Your Personalised Skincare Routine</span>
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="result-top">
+        <div class="profile-block">
+          <div class="profile-block-eyebrow">Skin Profile</div>
+          <div class="profile-block-name" id="profileLabel">—</div>
+        </div>
+        <div class="result-meta">
+          <div id="budgetBadge"></div>
+          <div class="result-desc" id="resultDesc">Your routine is tailored to your skin type, concerns, and budget.</div>
+        </div>
+      </div>
+
+      <div class="ai-box">
+        <div class="ai-badge"><div class="ai-dot"></div> AI Skin Analysis</div>
+        <div class="ai-box-text" id="aiText">—</div>
+      </div>
+
+      <div class="rtabs">
+        <button class="rtab active" onclick="switchTab('am',this)">☀️ Morning Routine</button>
+        <button class="rtab" onclick="switchTab('pm',this)">🌙 Evening Routine</button>
+      </div>
+      <div class="rtab-panel active" id="tabAm"></div>
+      <div class="rtab-panel" id="tabPm"></div>
+
+      <div class="avoid-box" id="avoidBox" style="display:none">
+        <div class="avoid-box-title">Ingredients to <span>Avoid</span></div>
+        <div class="avoid-chips" id="avoidChips"></div>
+      </div>
+
+      <div class="tips-box">
+        <div class="tips-box-title">Skin Wellness Tips for You</div>
+        <div id="tipsList"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-retake" onclick="restartQuiz()">↺ Retake the Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div><div class="hero-orb orb2"></div><div class="hero-orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Skincare Intelligence</div>
+    <h1>Your skin,<br><em>understood.</em></h1>
+    <p class="hero-sub">Answer a few questions about your skin and lifestyle. Our AI builds a personalised routine with ingredients your skin actually needs.</p>
+    <button class="cta-btn" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+      Begin your skin analysis
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-label">Skin Analysis</div>
+  <h2 class="section-title">Tell us about<br><em>your skin</em></h2>
+  <p class="section-desc">A 2-minute quiz to build your personalised routine.</p>
+  <div class="quiz-form">
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="progressFill" style="width:14%"></div></div>
+
+    <div class="quiz-step active" data-step="1">
+      <div class="step-header">
+        <div class="step-num">Step 1 of 7</div>
+        <div class="step-q">What's your skin type?</div>
+        <div class="step-hint">How does your skin feel by midday without any products on?</div>
+      </div>
+      <div class="options-grid cols-2">
+        <label class="option-card" onclick="selectOption(this,'skinType')"><input type="radio" name="skinType" value="dry"><div class="option-check"></div><span class="option-icon">🌵</span><span class="option-label">Dry</span><span class="option-desc">Tight, flaky, rough or dull</span></label>
+        <label class="option-card" onclick="selectOption(this,'skinType')"><input type="radio" name="skinType" value="oily"><div class="option-check"></div><span class="option-icon">✨</span><span class="option-label">Oily</span><span class="option-desc">Shiny, greasy, large visible pores</span></label>
+        <label class="option-card" onclick="selectOption(this,'skinType')"><input type="radio" name="skinType" value="combination"><div class="option-check"></div><span class="option-icon">⚖️</span><span class="option-label">Combination</span><span class="option-desc">Oily T-zone, dry or normal cheeks</span></label>
+        <label class="option-card" onclick="selectOption(this,'skinType')"><input type="radio" name="skinType" value="normal"><div class="option-check"></div><span class="option-icon">🌿</span><span class="option-label">Normal</span><span class="option-desc">Balanced, rarely problematic</span></label>
+        <label class="option-card" onclick="selectOption(this,'skinType')"><input type="radio" name="skinType" value="sensitive"><div class="option-check"></div><span class="option-icon">🌸</span><span class="option-label">Sensitive</span><span class="option-desc">Reacts easily, redness, stinging</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="2">
+      <div class="step-header">
+        <div class="step-num">Step 2 of 7</div>
+        <div class="step-q">What are your main skin concerns?</div>
+        <div class="step-hint">Select all that apply — be honest!</div>
+      </div>
+      <div class="concern-tags">
+        <div class="concern-tag" onclick="toggleTag(this,'Acne and Breakouts','concerns')">Acne & Breakouts</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Dark Spots and PIH','concerns')">Dark Spots / PIH</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Fine Lines and Wrinkles','concerns')">Fine Lines & Wrinkles</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Redness and Rosacea','concerns')">Redness & Rosacea</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Dehydration','concerns')">Dehydration</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Large Pores','concerns')">Large Pores</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Uneven Texture','concerns')">Uneven Texture</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Dullness','concerns')">Dullness / Lack of Glow</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Dark Circles','concerns')">Dark Circles</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Damaged Skin Barrier','concerns')">Damaged Skin Barrier</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Hyperpigmentation','concerns')">Hyperpigmentation</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Eczema or Psoriasis','concerns')">Eczema / Psoriasis</div>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="3">
+      <div class="step-header">
+        <div class="step-num">Step 3 of 7</div>
+        <div class="step-q">What's your age range?</div>
+        <div class="step-hint">Helps us recommend age-appropriate actives and strengths</div>
+      </div>
+      <div class="options-grid cols-3">
+        <label class="option-card" onclick="selectOption(this,'age')"><input type="radio" name="age" value="under 25"><div class="option-check"></div><span class="option-label">Under 25</span></label>
+        <label class="option-card" onclick="selectOption(this,'age')"><input type="radio" name="age" value="25–34"><div class="option-check"></div><span class="option-label">25–34</span></label>
+        <label class="option-card" onclick="selectOption(this,'age')"><input type="radio" name="age" value="35–44"><div class="option-check"></div><span class="option-label">35–44</span></label>
+        <label class="option-card" onclick="selectOption(this,'age')"><input type="radio" name="age" value="45–54"><div class="option-check"></div><span class="option-label">45–54</span></label>
+        <label class="option-card" onclick="selectOption(this,'age')"><input type="radio" name="age" value="55+"><div class="option-check"></div><span class="option-label">55+</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="4">
+      <div class="step-header">
+        <div class="step-num">Step 4 of 7</div>
+        <div class="step-q">What best describes your lifestyle?</div>
+        <div class="step-hint">Select all that apply</div>
+      </div>
+      <div class="concern-tags">
+        <div class="concern-tag" onclick="toggleTag(this,'High stress','lifestyle')">High Stress</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Outdoors often','lifestyle')">Outdoors Often</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Poor sleep','lifestyle')">Poor Sleep</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Urban pollution exposure','lifestyle')">Urban / Pollution</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Works out regularly','lifestyle')">Works Out Regularly</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Smoker','lifestyle')">Smoker</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Drinks alcohol','lifestyle')">Drinks Alcohol</div>
+        <div class="concern-tag" onclick="toggleTag(this,'Plant-based diet','lifestyle')">Plant-Based Diet</div>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="5">
+      <div class="step-header">
+        <div class="step-num">Step 5 of 7</div>
+        <div class="step-q">How would you describe your current routine?</div>
+      </div>
+      <div class="options-grid cols-2">
+        <label class="option-card" onclick="selectOption(this,'routine')"><input type="radio" name="routine" value="none"><div class="option-check"></div><span class="option-icon">🫣</span><span class="option-label">Minimal / None</span><span class="option-desc">Just water, or very occasional</span></label>
+        <label class="option-card" onclick="selectOption(this,'routine')"><input type="radio" name="routine" value="basic"><div class="option-check"></div><span class="option-icon">🧴</span><span class="option-label">Basic</span><span class="option-desc">Cleanser + moisturiser</span></label>
+        <label class="option-card" onclick="selectOption(this,'routine')"><input type="radio" name="routine" value="intermediate"><div class="option-check"></div><span class="option-icon">🪄</span><span class="option-label">Intermediate</span><span class="option-desc">Toner + serum + SPF</span></label>
+        <label class="option-card" onclick="selectOption(this,'routine')"><input type="radio" name="routine" value="advanced"><div class="option-check"></div><span class="option-icon">💎</span><span class="option-label">Advanced</span><span class="option-desc">Multi-step AM & PM</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="6">
+      <div class="step-header">
+        <div class="step-num">Step 6 of 7</div>
+        <div class="step-q">What's your skincare budget per product?</div>
+        <div class="step-hint">All recommendations will strictly stay within your chosen tier</div>
+      </div>
+      <div class="options-grid cols-3">
+        <label class="option-card" onclick="selectOption(this,'budget')"><input type="radio" name="budget" value="budget-friendly"><div class="option-check"></div><span class="option-icon">💚</span><span class="option-label">Budget-Friendly</span><span class="option-desc">Under ₹800 / $10. Drugstore brands only.</span></label>
+        <label class="option-card" onclick="selectOption(this,'budget')"><input type="radio" name="budget" value="mid-range"><div class="option-check"></div><span class="option-icon">💛</span><span class="option-label">Mid-Range</span><span class="option-desc">₹800–₹3,000 / $10–$40 per product.</span></label>
+        <label class="option-card" onclick="selectOption(this,'budget')"><input type="radio" name="budget" value="luxury"><div class="option-check"></div><span class="option-icon">🥇</span><span class="option-label">Luxury</span><span class="option-desc">₹3,000+ / $40+ per product.</span></label>
+      </div>
+    </div>
+
+    <div class="quiz-step" data-step="7">
+      <div class="step-header">
+        <div class="step-num">Step 7 of 7</div>
+        <div class="step-q">Any allergies or things to avoid?</div>
+        <div class="step-hint">Optional — the more detail, the better the routine</div>
+      </div>
+      <div class="form-field">
+        <label>Known Allergies or Sensitivities</label>
+        <input type="text" id="allergies" placeholder="e.g. fragrance, essential oils, lanolin, retinol…">
+      </div>
+      <div class="form-field">
+        <label>Anything else we should know?</label>
+        <textarea id="additionalNotes" placeholder="e.g. I'm pregnant, on Accutane, have dermatologist-diagnosed rosacea…"></textarea>
+      </div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <button class="btn-next" id="btnNext" onclick="nextStep()">
+        <span class="btn-text">Next</span>
+        <div class="spinner"></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Lumière</div>
+  <div class="footer-note">Recommendations are informational only. Always patch test and consult a dermatologist for persistent conditions.</div>
+</footer>
+
+<script>
+var currentStep = 1, totalSteps = 7;
+var formData = { skinType:'', concerns:[], age:'', lifestyle:[], routine:'', budget:'', allergies:'', notes:'' };
+
+function selectOption(card, name) {
+  document.querySelectorAll('input[name="'+name+'"]').forEach(function(i){ i.closest('.option-card').classList.remove('selected'); });
+  card.classList.add('selected');
+  var inp = card.querySelector('input');
+  if (inp) formData[name] = inp.value;
+  updateNav();
+}
+function toggleTag(el, val, key) {
+  var arr = formData[key];
+  el.classList.toggle('active');
+  if (el.classList.contains('active')) { if (!arr.includes(val)) arr.push(val); }
+  else { var i = arr.indexOf(val); if (i>-1) arr.splice(i,1); }
+}
+function updateNav() {
+  document.getElementById('btnBack').style.visibility = currentStep > 1 ? 'visible' : 'hidden';
+  document.getElementById('btnNext').querySelector('.btn-text').textContent = currentStep === totalSteps ? 'Get My Routine ✦' : 'Next';
+}
+function nextStep() { if (currentStep < totalSteps) showStep(currentStep+1); else submitQuiz(); }
+function prevStep() { if (currentStep > 1) showStep(currentStep-1); }
+function showStep(n) {
+  document.querySelectorAll('.quiz-step').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelector('[data-step="'+n+'"]').classList.add('active');
+  currentStep = n;
+  document.getElementById('progressFill').style.width = ((n/totalSteps)*100)+'%';
+  updateNav();
+}
+function switchTab(which, btn) {
+  document.querySelectorAll('.rtab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.rtab-panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab'+which.charAt(0).toUpperCase()+which.slice(1)).classList.add('active');
+}
+function closeModal() {
+  document.getElementById('resultsModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function restartQuiz() {
+  // Reset all form data
+  formData.skinType = '';
+  formData.concerns = [];
+  formData.age = '';
+  formData.lifestyle = [];
+  formData.routine = '';
+  formData.budget = '';
+  formData.allergies = '';
+  formData.notes = '';
+
+  // Deselect all radio option cards
+  document.querySelectorAll('.option-card').forEach(function(c) {
+    c.classList.remove('selected');
+    var inp = c.querySelector('input');
+    if (inp) inp.checked = false;
+  });
+
+  // Deselect all tags
+  document.querySelectorAll('.concern-tag').forEach(function(t) {
+    t.classList.remove('active');
+  });
+
+  // Clear text inputs
+  var a = document.getElementById('allergies');
+  var n = document.getElementById('additionalNotes');
+  if (a) a.value = '';
+  if (n) n.value = '';
+
+  // Close modal, then go to step 1
+  closeModal();
+  setTimeout(function() {
+    showStep(1);
+    document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+  }, 350);
+}
+
+var BUDGET_CONFIG = {
+  'budget-friendly': {
+    label: '💚 Budget-Friendly', cls: 'badge-budget',
+    rule: 'BUDGET TIER: BUDGET-FRIENDLY — every single product MUST be under ₹800 / under $10. ONLY recommend products from these brands: The Ordinary, Minimalist, CeraVe, Neutrogena, Cetaphil, Simple Skincare, Plum Goodness, WOW Skin Science, Himalaya, Mamaearth, Garnier Skin Naturals, Biotique. NEVER suggest La Roche-Posay, COSRX, Paula\'s Choice, Kiehl\'s, or anything priced above ₹800/$10.'
+  },
+  'mid-range': {
+    label: '💛 Mid-Range', cls: 'badge-mid',
+    rule: 'BUDGET TIER: MID-RANGE — every product MUST cost ₹800–₹3,000 / $10–$40. ONLY recommend: COSRX, Klairs, Some By Mi, Paula\'s Choice, La Roche-Posay, Innisfree, The Face Shop, Pilgrim, Derma Co, Burt\'s Bees, REN Clean Skincare, First Aid Beauty, Torriden, Beauty of Joseon. NEVER suggest The Ordinary (too cheap) or luxury brands (too expensive).'
+  },
+  'luxury': {
+    label: '🥇 Luxury', cls: 'badge-luxury',
+    rule: 'BUDGET TIER: LUXURY — every product MUST cost above ₹3,000 / above $40. ONLY recommend: La Mer, SK-II, Tatcha, Sulwhasoo, Estée Lauder, Lancôme, Shiseido, La Prairie, Drunk Elephant, Sunday Riley, Charlotte Tilbury, Sisley Paris, Augustinus Bader, Dr. Barbara Sturm, Clé de Peau. NEVER suggest CeraVe, The Ordinary, COSRX, or any drugstore/mid-range brand.'
+  }
+};
+
+var SKIN_TYPE_RULES = {
+  'oily': 'SKIN TYPE: OILY. Must use: salicylic acid (BHA) cleanser, oil-free gel moisturiser, niacinamide serum, non-comedogenic matte SPF, clay or foam-based products. Must avoid: heavy creams, coconut oil, shea butter, mineral oil, petrolatum. Do NOT recommend creamy cleansers or rich facial oils.',
+  'dry': 'SKIN TYPE: DRY. Must use: cream or milk cleanser, hyaluronic acid serum, ceramide-rich moisturiser, squalane or facial oil, gentle low-pH toner, hydrating SPF. Must avoid: foaming cleansers with SLS, alcohol denat, benzoyl peroxide (too drying), clay masks. Do NOT recommend mattifying or astringent products.',
+  'combination': 'SKIN TYPE: COMBINATION. Must use: gentle gel cleanser, balancing toner, niacinamide serum (balances both zones), lightweight gel-cream moisturiser, non-greasy SPF. Target: BHA for T-zone, hyaluronic acid for dry zones. Avoid heavy oils, harsh astringents. Do NOT recommend products for purely oily OR purely dry skin.',
+  'sensitive': 'SKIN TYPE: SENSITIVE. Must use: fragrance-free, hypoallergenic products only, centella asiatica, ceramides, allantoin, panthenol, azelaic acid if treating concerns. Avoid: retinol above 0.025%, AHAs, physical scrubs, essential oils, synthetic fragrance, alcohol. Do NOT recommend anything that could cause reactions.',
+  'normal': 'SKIN TYPE: NORMAL. Focus on maintenance, prevention and radiance. Use: vitamin C serum (AM), gentle retinol (PM), hydrating hyaluronic acid, broad-spectrum SPF. Maintain the healthy barrier and add antioxidants. This is a prevention-focused routine.'
+};
+
+async function submitQuiz() {
+  formData.allergies = document.getElementById('allergies').value;
+  formData.notes = document.getElementById('additionalNotes').value;
+  document.getElementById('loadingOverlay').classList.add('active');
+  document.getElementById('btnNext').classList.add('loading');
+
+  var bCfg = BUDGET_CONFIG[formData.budget] || BUDGET_CONFIG['mid-range'];
+  var skinRule = SKIN_TYPE_RULES[formData.skinType] || SKIN_TYPE_RULES['normal'];
+  var concerns = formData.concerns.length ? formData.concerns.join(', ') : 'general maintenance';
+
+  var SYSTEM = [
+    'You are a board-certified dermatologist and cosmetic chemist. Output ONLY raw JSON — no markdown, no backticks, no text before or after the JSON object.',
+    '',
+    '=== CRITICAL RULE 1: BUDGET COMPLIANCE ===',
+    bCfg.rule,
+    'Violating the budget rule means recommending the WRONG products. Every product name + price MUST match the tier exactly.',
+    '',
+    '=== CRITICAL RULE 2: SKIN TYPE ACCURACY ===',
+    skinRule,
+    'The entire routine must be designed FOR this specific skin type. Using a creamy cleanser for oily skin or a foaming cleanser for dry skin is WRONG.',
+    '',
+    '=== CRITICAL RULE 3: CONCERN TARGETING ===',
+    'Address every listed concern with the correct active ingredient:',
+    '- Acne → salicylic acid (BHA), benzoyl peroxide, niacinamide',
+    '- Dark spots / PIH → vitamin C, alpha-arbutin, niacinamide, tranexamic acid',
+    '- Fine lines / wrinkles → retinol, peptides, vitamin C',
+    '- Redness / rosacea → centella asiatica, azelaic acid, green tea, no actives above pH 4',
+    '- Dehydration → hyaluronic acid (multiple weights), glycerin, ceramides',
+    '- Large pores → BHA, niacinamide, retinol (PM)',
+    '- Uneven texture → AHA, BHA, retinol',
+    '- Dullness → vitamin C, AHA, niacinamide',
+    '- Hyperpigmentation → tranexamic acid, alpha-arbutin, kojic acid, vitamin C',
+    '- Damaged barrier → ceramides, centella, squalane, panthenol',
+    '',
+    '=== OUTPUT JSON STRUCTURE ===',
+    '{"profileLabel":"e.g. Oily, Acne-Prone · 25–34","summary":"3 sentences: describe the skin, key issues, and the approach taken in this routine","amRoutine":[{"step":1,"type":"Step Label","name":"Exact Brand + Product Name","why":"Specific reason this suits THIS skin type and concerns","price":"₹XXX / $XX"}],"pmRoutine":[{"step":1,"type":"Step Label","name":"Exact Brand + Product Name","why":"Specific reason for PM use on THIS skin","price":"₹XXX / $XX"}],"ingredientsToAvoid":["list of 5-6 ingredients harmful for this skin type"],"tips":[{"title":"Short title","text":"Actionable tip specific to this person"}]}',
+    '',
+    'AM routine: 4-5 steps, MUST end with SPF. PM routine: 4-6 steps, NO SPF. Tips: exactly 4. All prices must match budget tier. Products must match skin type.'
+  ].join('\n');
+
+  var USER = [
+    'Skin Type: ' + (formData.skinType || 'normal'),
+    'Age: ' + (formData.age || 'not specified'),
+    'Concerns: ' + concerns,
+    'Lifestyle: ' + (formData.lifestyle.join(', ') || 'none'),
+    'Current Routine Level: ' + (formData.routine || 'basic'),
+    'Budget: ' + (formData.budget || 'mid-range'),
+    'Allergies/Avoid: ' + (formData.allergies || 'none'),
+    'Notes: ' + (formData.notes || 'none')
+  ].join('\n');
+
+  try {
+    var resp = await fetch('/api/recommend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ system: SYSTEM, messages: [{ role: 'user', content: USER }] })
+    });
+    var d = await resp.json();
+    if (d.error) throw new Error(d.error);
+    var raw = (d.content||[]).map(function(b){ return b.text||''; }).join('');
+    raw = raw.replace(/```json|```/g,'').trim();
+    var start = raw.indexOf('{');
+    var end = raw.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('No JSON found in response');
+    raw = raw.slice(start, end + 1);
+    var result = JSON.parse(raw);
+    renderResults(result, bCfg);
+  } catch(e) {
+    console.error(e);
+    renderFallback(bCfg);
+  } finally {
+    document.getElementById('loadingOverlay').classList.remove('active');
+    document.getElementById('btnNext').classList.remove('loading');
+  }
+}
+
+function renderResults(data, bCfg) {
+  document.getElementById('profileLabel').textContent = data.profileLabel || 'Your Profile';
+  document.getElementById('aiText').textContent = data.summary || '';
+  document.getElementById('resultDesc').textContent = 'Every product below is chosen specifically for your ' + (formData.skinType||'') + ' skin type, your concerns, and your ' + (formData.budget||'') + ' budget.';
+  document.getElementById('budgetBadge').innerHTML = '<span class="budget-badge '+bCfg.cls+'">'+bCfg.label+'</span>';
+
+  document.getElementById('tabAm').innerHTML = buildCard('am','☀️','Morning Routine','Apply in this exact order every morning',data.amRoutine||[]);
+  document.getElementById('tabPm').innerHTML = buildCard('pm','🌙','Evening Routine','Apply in this exact order every night',data.pmRoutine||[]);
+
+  document.querySelectorAll('.rtab').forEach(function(t,i){ t.classList.toggle('active',i===0); });
+  document.querySelectorAll('.rtab-panel').forEach(function(p,i){ p.classList.toggle('active',i===0); });
+
+  var ab = document.getElementById('avoidBox');
+  if (data.ingredientsToAvoid && data.ingredientsToAvoid.length) {
+    ab.style.display='block';
+    document.getElementById('avoidChips').innerHTML = data.ingredientsToAvoid.map(function(x){ return '<div class="avoid-chip">'+x+'</div>'; }).join('');
+  } else { ab.style.display='none'; }
+
+  document.getElementById('tipsList').innerHTML = (data.tips||[]).map(function(t,i){
+    return '<div class="tip-row"><div class="tip-n">0'+(i+1)+'</div><div class="tip-body"><strong>'+t.title+'</strong><br>'+t.text+'</div></div>';
+  }).join('');
+
+  document.getElementById('resultsModal').classList.add('open');
+  document.querySelector('.modal-panel').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function buildCard(cls, icon, title, sub, steps) {
+  return '<div class="routine-card">' +
+    '<div class="rc-header '+cls+'"><div class="rc-icon">'+icon+'</div><div><div class="rc-title">'+title+'</div><div class="rc-sub">'+sub+'</div></div></div>' +
+    '<div class="plist">' + steps.map(function(s){
+      return '<div class="pitem"><div class="pstep">'+s.step+'</div><div class="pinfo"><div class="ptype">'+s.type+'</div><div class="pname">'+s.name+'</div><div class="pwhy">'+s.why+'</div>'+(s.price?'<div class="pprice">'+s.price+'</div>':'')+'</div></div>';
+    }).join('') + '</div></div>';
+}
+
+function renderFallback(bCfg) {
+  var st = formData.skinType || 'normal';
+  var fallbacks = {
+    oily: { am: [{step:1,type:'Cleanser',name:'Minimalist Salicylic Acid 0.3% Face Wash',why:'BHA-based, controls excess sebum and unclogs pores',price:'₹349 / $4'},{step:2,type:'Toner',name:'The Ordinary Glycolic Acid 7% Toning Solution',why:'Exfoliates and minimises pore appearance',price:'₹599 / $8'},{step:3,type:'Serum',name:'The Ordinary Niacinamide 10% + Zinc 1%',why:'Regulates oil, reduces pore size and brightens',price:'₹599 / $7'},{step:4,type:'Moisturiser',name:'Minimalist Oat & Vitamin B5 Moisturiser',why:'Oil-free, lightweight gel for oily skin',price:'₹399 / $5'},{step:5,type:'SPF',name:'Minimalist SPF 50 PA++++',why:'Non-comedogenic, no white cast',price:'₹449 / $6'}], pm: [{step:1,type:'Cleanser',name:'CeraVe Foaming Facial Cleanser',why:'Removes excess oil without stripping the barrier',price:'₹699 / $9'},{step:2,type:'Exfoliant (2x/week)',name:'The Ordinary AHA 30% + BHA 2% Peeling Solution',why:'Resurfaces and decongests pores',price:'₹699 / $9'},{step:3,type:'Serum',name:'The Ordinary Retinol 0.2%',why:'Reduces oiliness, unclogs pores, prevents breakouts long-term',price:'₹699 / $9'},{step:4,type:'Moisturiser',name:'Neutrogena Hydro Boost Water Gel',why:'Non-comedogenic, oil-free hydration',price:'₹749 / $9'}] },
+    dry: { am: [{step:1,type:'Cleanser',name:'CeraVe Hydrating Cleanser',why:'Cream formula that preserves the skin barrier',price:'₹699 / $9'},{step:2,type:'Toner',name:'Minimalist PHA 3% Toner',why:'Hydrating, gentle exfoliation for dry skin',price:'₹399 / $5'},{step:3,type:'Serum',name:'The Ordinary Hyaluronic Acid 2% + B5',why:'Multi-weight HA draws and locks in moisture',price:'₹599 / $7'},{step:4,type:'Moisturiser',name:'CeraVe Moisturising Cream',why:'Ceramides and hyaluronic acid restore the lipid barrier',price:'₹799 / $9'},{step:5,type:'SPF',name:'Neutrogena Hydro Boost Water Gel SPF 50',why:'Hydrating SPF ideal for dry skin',price:'₹749 / $9'}], pm: [{step:1,type:'Cleanser',name:'Simple Kind To Skin Moisturising Cleansing Milk',why:'Creamy, non-stripping formula for dry skin',price:'₹399 / $5'},{step:2,type:'Serum',name:'The Ordinary Natural Moisturising Factors + HA',why:'Replenishes moisture overnight',price:'₹649 / $8'},{step:3,type:'Facial Oil',name:'The Ordinary 100% Plant-Derived Squalane',why:'Lightweight oil that seals moisture in dry skin',price:'₹699 / $9'},{step:4,type:'Moisturiser',name:'Cetaphil Rich Night Cream',why:'Nourishing overnight repair for dry skin',price:'₹599 / $8'}] }
+  };
+  var fb = fallbacks[st] || fallbacks['oily'];
+  renderResults({
+    profileLabel: st.charAt(0).toUpperCase()+st.slice(1)+' Skin · '+(formData.age||''),
+    summary: 'Your '+st+' skin profile requires a targeted approach. The routine below addresses your concerns using ingredients proven to work for '+st+' skin. Consistency over 6–8 weeks will show the most significant results.',
+    amRoutine: fb.am,
+    pmRoutine: fb.pm,
+    ingredientsToAvoid: st==='oily' ? ['Coconut Oil','Mineral Oil','Petrolatum','Heavy Silicones','Shea Butter','Isopropyl Myristate'] : ['Alcohol Denat','Sodium Lauryl Sulfate','Benzoyl Peroxide','Strong AHAs','Salicylic Acid (high %)','Fragrance'],
+    tips: [
+      {title:'Introduce Actives Slowly',text:'Never add two new actives in the same week. Test each one for 1–2 weeks first.'},
+      {title:'SPF Every Single Day',text:'UV causes 90% of visible ageing. Apply SPF 30+ daily, rain or shine, indoors or outdoors.'},
+      {title:'Patch Test Everything',text:'Apply to your inner wrist for 24 hours before any new product touches your face.'},
+      {title:'Hydrate From Within',text:'Aim for 2–3 litres of water daily. No serum can substitute internal hydration.'}
+    ]
+  }, bCfg);
+}
+
+updateNav();
+</script>
+</body>
+</html>
